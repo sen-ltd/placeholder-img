@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プレースホルダー画像生成 | Placeholder Image Generator</title>
+  <meta name="description" content="Client-side placeholder image generator with patterns, presets, and PNG download. No server required." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1 data-i18n="title">プレースホルダー画像生成</h1>
+        <p class="subtitle" data-i18n="subtitle">ブラウザ完結、サーバー不要</p>
+      </div>
+      <div class="header-actions">
+        <button id="theme-btn" class="icon-btn" title="Toggle theme">ライト</button>
+        <button id="lang-btn" class="icon-btn" title="Toggle language">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="app-main">
+
+    <!-- Left panel: controls -->
+    <aside class="control-panel">
+
+      <!-- Size -->
+      <section class="control-section">
+        <h2 class="section-title">Size</h2>
+        <div class="row-two">
+          <div class="field">
+            <label for="input-w" data-i18n="width">幅</label>
+            <input id="input-w" type="number" min="1" max="8000" value="400" />
+          </div>
+          <div class="field">
+            <label for="input-h" data-i18n="height">高さ</label>
+            <input id="input-h" type="number" min="1" max="8000" value="300" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section class="control-section">
+        <h2 class="section-title">Colors</h2>
+        <div class="field">
+          <label for="bg-picker" data-i18n="bgColor">背景色</label>
+          <div class="color-row">
+            <input id="bg-picker" type="color" value="#cccccc" />
+            <input id="bg-hex" type="text" class="hex-input" maxlength="7" value="#cccccc" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="txt-picker" data-i18n="textColor">文字色</label>
+          <div class="color-row">
+            <input id="txt-picker" type="color" value="#555555" />
+            <input id="txt-hex" type="text" class="hex-input" maxlength="7" value="#555555" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Text -->
+      <section class="control-section">
+        <h2 class="section-title">Text</h2>
+        <div class="field">
+          <label for="custom-text" data-i18n="customText">カスタムテキスト</label>
+          <input id="custom-text" type="text"
+            data-i18n-placeholder="customTextPlaceholder"
+            placeholder="空白で寸法を表示" />
+        </div>
+        <div class="field">
+          <label for="font-size" data-i18n="fontSize">フォントサイズ</label>
+          <input id="font-size" type="number" min="0" max="500" value="0" placeholder="auto" />
+        </div>
+        <div class="field">
+          <label for="font-family" data-i18n="fontFamily">フォント</label>
+          <select id="font-family">
+            <option value="sans-serif">Sans-serif</option>
+            <option value="serif">Serif</option>
+            <option value="monospace">Monospace</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Courier New', monospace">Courier New</option>
+            <option value="Impact, sans-serif">Impact</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Pattern -->
+      <section class="control-section">
+        <h2 class="section-title" data-i18n="pattern">パターン</h2>
+        <div class="field">
+          <select id="pattern-select">
+            <option value="solid">単色</option>
+            <option value="checkerboard">チェッカー</option>
+            <option value="grid">グリッド</option>
+            <option value="diagonalStripes">斜めストライプ</option>
+            <option value="noise">ノイズ</option>
+            <option value="gradient">グラデーション</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="control-section action-section">
+        <button id="download-btn" class="primary-btn" data-i18n="downloadPng">PNGをダウンロード</button>
+      </section>
+
+      <!-- Data URL -->
+      <section class="control-section">
+        <h2 class="section-title" data-i18n="dataUrl">Data URL</h2>
+        <textarea id="data-url" rows="3" readonly></textarea>
+        <button id="copy-btn" class="secondary-btn" data-i18n="copyUrl">URLをコピー</button>
+      </section>
+
+    </aside>
+
+    <!-- Right panel: preview -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <span data-i18n="preview">プレビュー</span>
+        <span id="drag-hint" class="drag-hint" data-i18n="dragHint">ドラッグしてリサイズ</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="preview-canvas" width="400" height="300"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Presets -->
+  <section class="presets-section">
+    <h2 class="section-heading" data-i18n="presets">プリセット</h2>
+    <div id="preset-grid" class="preset-grid"></div>
+  </section>
+
+  <!-- Bulk generation -->
+  <section class="bulk-section">
+    <h2 class="section-heading" data-i18n="bulkGenerate">一括生成</h2>
+    <div class="bulk-controls">
+      <label for="bulk-set" data-i18n="bulkSizes">サイズセット</label>
+      <select id="bulk-set"></select>
+    </div>
+    <ul id="bulk-list" class="bulk-list"></ul>
+  </section>
+
+  <footer class="app-footer">
+    <a href="https://github.com/masaru87/placeholder-img" target="_blank" rel="noopener">GitHub</a>
+    &mdash;
+    <a href="https://sen.ltd" target="_blank" rel="noopener">SEN LLC</a>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
