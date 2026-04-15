@@ -57,3 +57,10 @@ placeholder-img/
 ## License
 
 MIT © 2026 [SEN LLC (SEN 合同会社)](https://sen.ltd)
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/placeholder-img/
+- 📝 dev.to: https://dev.to/sendotltd/a-fully-local-placeholder-image-generator-no-more-blocking-viaplaceholdercom-25h8
+<!-- /sen-publish:links -->
